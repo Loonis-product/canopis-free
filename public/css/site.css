@@ -1,0 +1,57 @@
+/* Small additions */
+:where(img[width][height]){height:auto}
+:where(img[data-lx-autosize]){width:auto;height:auto}
+html.lx-motion [animate="fade-up"],
+html.lx-motion [animate="heading-reveal"],
+html.lx-motion [animate="stagger"],
+html.lx-motion [animate="image-reveal"],
+html.lx-motion [animate="rule-draw"],
+html.lx-motion [animate="bar-grow"],
+html.lx-motion [animate="bar-segments"] { opacity: 0; }
+html:not(.lx-ix) [class*="_card"] img { transition: transform var(--motion-slow) var(--ease-1); }
+html:not(.lx-ix) [class*="_card"]:hover img:not([class*="icon"]) { transform: scale(1.04); }
+.lx-lightbox { position: fixed; inset: 0; z-index: 9999; background: var(--tone-overlay-92); display: flex; align-items: center; justify-content: center; }
+.lx-lightbox img { max-width: 86vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-8); }
+.lx-lightbox button { position: absolute; background: none; border: 0; color: var(--role-page); font-size: calc(var(--size-2-5rem) * var(--scale-headings)); cursor: pointer; padding: var(--spacing-1rem); line-height: var(--leading-100); }
+.lx-lb-close { top: 1rem; right: 1rem; }
+.lx-lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lx-lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lx-nav-added { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1199px) { .h1-process_row { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: var(--spacing-48); } .h1-process_card { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } }
+/* quieter text on the pages of the free version */
+.free-muted { color: var(--role-ink-muted); }
+.text-size-large { font-size: 1.125rem; line-height: 1.55; }
+/* the header floats over the page: the pages without a photo on top start below it */
+main > .ft-top:first-child { padding-top: 7.5rem; }
+/* the free version card in the Pages menu */
+.nav_free { display: flex; flex: 0 0 17rem; flex-direction: column; align-items: flex-start; padding: 1.5rem; border-radius: 1rem; background: var(--role-page); }
+.nav_free-title { color: var(--role-ink); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.nav_free-text { margin: 0.5rem 0 1.25rem; color: var(--role-ink-muted); font-size: 0.875rem; line-height: 1.55; }
+.nav_free .button { margin-top: auto; }
+@media (max-width: 991px) { .nav_free { flex: none; } }
+/* on a phone the pause button of the video stands below the header, not behind it */
+@media (max-width: 767px) { .play-ontop { top: 5.75rem; right: 1rem; } }
+/* the corner label stands in the middle on a computer: in the corner it covered a button of the first screen */
+@media (min-width: 992px) { body aside.free-badge.theme-dark { right: auto; left: 50%; margin-left: -6.75rem; } }
+/* on photos the template names its greens again: here they follow the brand color */
+main .cover-scrim, main .section_h1-hero, main .h1-solutions_tile, main .section_h1-sectors, main .h1-testimonials_card, main .section_h1-cta { --role-accent-soft: inherit; --role-accent-deep: inherit; }
+main .h1-hero_stat, main .h1-solutions_pill { --role-accent: inherit; --role-accent-deep: inherit; }
+/* the headline comes up line by line from behind an edge: the edge leaves room for the tails of g and y */
+.h1-hero_heading > [class$="-mask"], .h1-hero_heading > [style*="overflow: clip"] { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+/* the names of the sample partners were too pale to read */
+.h1-logos_mark { color: var(--role-ink-muted); }
+/* the email field shows where the keyboard is */
+.footer_input:focus-visible { outline: 0.125rem solid var(--role-page); outline-offset: 0.125rem; }
+/* parts that wait for their reveal stay transparent, but the Tab key and screen readers reach them */
+main [style*="visibility: hidden"] { visibility: visible !important; }
+/* no photo yet: a plain dark background in the brand color. For the hero, a solution tile, a step card, a review card, the sectors and the last section */
+main .section_h1-hero.no-photo, main .h1-solutions_tile.no-photo, main .h1-testimonials_card.no-photo, main .section_h1-sectors.no-photo, main .section_h1-cta.no-photo { background: var(--role-accent-deep); }
+main .section_h1-hero.no-photo { min-height: 45rem; }
+main .h1-solutions_tile.no-photo { height: 20rem; }
+main .h1-process_card.no-photo { grid-template-columns: 1fr; }
+/* three solution tiles in one row */
+@media (min-width: 992px) { main .h1-solutions_grid.is-three { grid-template-columns: repeat(3, 1fr); } }
+/* the company name as text, when there is no logo yet: <div class="name-logo">Name</div> */
+.name-logo { color: var(--role-accent-deep); font-family: var(--font-heading); font-size: 1.625rem; line-height: 30px; white-space: nowrap; }
+.footer_wordmark .name-logo { color: var(--role-page); font-size: clamp(3.5rem, 15vw, 14rem); line-height: 1.1; letter-spacing: -0.03em; }
+.page-wrapper { min-height: 100vh; }
