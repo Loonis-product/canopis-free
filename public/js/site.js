@@ -179,18 +179,13 @@
     });
   });
 
-  /* ---------- Pause button of a background video ---------- */
+  /* ---------- Background video: it plays by itself, and rests when the visitor asked for less motion ---------- */
   $$('.w-background-video').forEach(function (wrap) {
     var v = wrap.querySelector('video');
-    var btn = wrap.querySelector('[class*="playpause"], .w-backgroundvideo-backgroundvideoplaypausebutton') || document.querySelector('.hero-video_btn-top');
     if (!v) return;
     v.muted = true; v.playsInline = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); if (btn) btn.classList.add('w--paused'); }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
     else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    if (btn) btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (v.paused) { v.play(); btn.classList.remove('w--paused'); } else { v.pause(); btn.classList.add('w--paused'); }
-    });
   });
 
   /* ---------- Pictures that open large ---------- */
